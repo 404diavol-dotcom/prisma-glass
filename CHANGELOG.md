@@ -31,6 +31,12 @@ Limited updates for fading marks to changed regions. Moved text compositing to t
 ### Optimized renderer
 Specialized the prism shader for panes without active marks. Cached a padded blur region, paired Gaussian taps and used a half-resolution wide pass. Added subpixel integration along rounded highlights and separate corner handling for opaque and layered windows.
 
+## 1.0.1 — 2026-12-29 (Hotfix)
+
+- Call `IDXGIDevice3::Trim()` when disposing a `GlassRenderer` while another renderer still shares the Direct3D 11 device, immediately releasing freed texture memory back to the system.
+- Added measured frame time, CPU, RAM and VRAM tables to `README.md`.
+- Clarified the `.NET Framework 4.5+` build requirement in `README.md` and synchronized the release archive contents.
+
 ## 1.0.0 — 2026-12-29
 
 - Extracted the window material into an x64 .NET Framework library with embedded Direct3D 11 shaders.

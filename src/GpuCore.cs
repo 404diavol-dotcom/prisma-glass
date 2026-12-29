@@ -32,6 +32,7 @@ namespace PrismaGlass
             }
             public delegate int Map(P c, P resource, int sub, int mode, int flags, out Mapped map);
             public delegate void Unmap(P c, P resource, int sub);
+            delegate void TrimCache(P self);
 
             // Direct3D and COM methods are addressed by vtable slot.
             static T Fn<T>(P obj, int i)
@@ -64,9 +65,28 @@ namespace PrismaGlass
 
             public static void Release()
             {
-                if (--clients != 0) return;
+                if (--clients != 0)
+                {
+                    instance.Trim();
+                    return;
+                }
                 instance.Shutdown();
                 instance = null;
+            }
+
+            void Trim()
+            {
+                Guid dxgiDevice3 = new Guid("6007896c-3244-4afd-bf18-a6d3beda5023");
+                P dx;
+                if (Marshal.QueryInterface(Device, ref dxgiDevice3, out dx) < 0) return;
+                try
+                {
+                    Fn<TrimCache>(dx, 17)(dx);
+                }
+                finally
+                {
+                    Marshal.Release(dx);
+                }
             }
 
             void Shutdown()
